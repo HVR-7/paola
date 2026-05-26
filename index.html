@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="description" content="Portafolio Personal - Hanner" />
+        <meta name="author" content="Hanner" />
+        <title>Hanner | Portafolio Personal</title>
+        <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico" />
+        
+        <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+        <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+        <link href="css/styles.css" rel="stylesheet" />
+
+        <style>
+            :root {
+                --bg-main: #0a0b10;
+                --bg-nav: #050508;
+                --text-neon: #33ff66;
+                --text-body: #a0a5b5;
+                --text-heading: #ffffff;
+                --accent-blue: #00f0ff;
+                --border-style: 1px dashed #33ff66;
+                --card-bg: rgba(51, 255, 102, 0.05);
+                --shadow-glow: 0 0 12px rgba(51, 255, 102, 0.4);
+                --font-main: 'Fira Code', monospace;
+                --lambo-gold: #ffcc00;
+            }
+
+            body.light-mode {
+                --bg-main: #f8f9fa;
+                --bg-nav: #1e293b;
+                --text-neon: #2563eb;
+                --text-body: #475569;
+                --text-heading: #0f172a;
+                --accent-blue: #0284c7;
+                --border-style: 1px solid #cbd5e1;
+                --card-bg: #ffffff;
+                --shadow-glow: 0 2px 4px rgba(0,0,0,0.05);
+                --font-main: 'Inter', sans-serif;
+                --lambo-gold: #d4af37;
+            }
+
+            body {
+                background-color: var(--bg-main) !important;
+                color: var(--text-body) !important;
+                font-family: var(--font-main) !important;
+                transition: all 0.3s ease;
+            }
+            
+            .theme-toggle-btn {
+                position: fixed;
+                top: 15px;
+                right: 15px;
+                z-index: 9999;
+                background-color: var(--text-neon);
+                color: var(--bg-main);
+                border: none;
+                padding: 10px 15px;
+                border-radius: 30px;
+                font-weight: bold;
+                font-family: 'Inter', sans-serif;
+                box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+                cursor: pointer;
+                transition: transform 0.2s, background-color 0.3s;
+                font-size: 0.85rem;
+            }
+
+            #sideNav {
+                background-color: var(--bg-nav) !important;
+                border-right: 2px solid var(--text-neon);
+            }
+
+            #sideNav .nav-link {
+                color: #888899 !important;
+                font-weight: 600;
+                font-size: 0.85rem;
+            }
+            #sideNav .nav-link.active, #sideNav .nav-link:hover {
+                color: var(--text-neon) !important;
+                text-shadow: var(--shadow-glow);
+            }
+
+            h1, h2, h3, h4 { color: var(--text-heading) !important; transition: color 0.3s ease; }
+            h1 { text-shadow: var(--shadow-glow); }
+            .text-primary { color: var(--accent-blue) !important; }
+            .subheading { color: var(--accent-blue) !important; font-weight: 600; }
+
+            .custom-card {
+                background-color: var(--card-bg);
+                border: var(--border-style);
+                padding: 25px;
+                border-radius: 8px;
+                margin-bottom: 20px;
+                box-shadow: var(--shadow-glow);
+            }
+
+            .img-profile {
+                border: 3px dashed var(--accent-blue) !important;
+                width: 160px;
+                height: 160px;
+                object-fit: cover;
+                background-color: #000;
+            }
+
+            /* Estilo especial para el link de Lamborghini */
+            .btn-lambo-direct {
+                display: inline-block;
+                padding: 15px 30px;
+                background-color: transparent;
+                color: var(--lambo-gold) !important;
+                border: 2px solid var(--lambo-gold);
+                text-decoration: none;
+                font-family: 'Orbitron', sans-serif;
+                font-weight: bold;
+                letter-spacing: 2px;
+                border-radius: 5px;
+                transition: all 0.4s ease;
+                text-transform: uppercase;
+                margin-top: 20px;
+            }
+
+            .btn-lambo-direct:hover {
+                background-color: var(--lambo-gold);
+                color: #000 !important;
+                box-shadow: 0 0 20px var(--lambo-gold);
+                transform: scale(1.05);
+            }
+
+            .custom-list { list-style-type: square; padding-left: 20px; }
+            .custom-list li { margin-bottom: 12px; }
+
+            @media (max-width: 992px) {
+                .resume-section { padding: 3rem 1.5rem !important; }
+                .theme-toggle-btn { top: 10px; right: 70px; font-size: 0.75rem; }
+            }
+        </style>
+    </head>
+    <body id="page-top">
+        
+        <button class="theme-toggle-btn" onclick="toggleTheme()" id="themeBtn">
+            <i class="fas fa-eye"></i> MODO CLARO
+        </button>
+
+        <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="sideNav">
+            <a class="navbar-brand js-scroll-trigger" href="#page-top">
+                <span class="d-block d-lg-none">HANNER VASCO</span>
+                <span class="d-none d-lg-block">
+                    <img class="img-fluid img-profile rounded-circle mx-auto mb-2" src="http://googleusercontent.com/image_generation_content/4" alt="Hanner Vasco" />
+                </span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="navbarResponsive">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#about">¿Quién Soy?</a></li>
+                    <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#otra-pagina">Mi Otra Página</a></li>
+                    <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#experience">Temas de Clase</a></li>
+                    <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#education">Docentes</a></li>
+                    <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#interests">¿Qué me Gusta?</a></li>
+                    <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#awards">Metas</a></li>
+                    <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#skills">Habilidades</a></li>
+                     <li><a href="lambo.html" style="color: #33ff66 !important; font-weight: bold;">MI OTRA PAG</a></li>
+                </ul>
+
+               
+            </div>
+        </nav>
+        
+        <div class="container-fluid p-0">
+            
+            <section class="resume-section" id="about">
+                <div class="resume-section-content">
+                    <h1 class="mb-0">HANNER <span class="text-primary">VASCO</span></h1>
+                    <div class="subheading mb-4">
+                        Desarrollo Tecnológico · Medellín, CO · 3145948842
+                    </div>
+                    <p class="lead mb-5">Soy Hanner Vasco, tengo 14 años y estudio en la Institución Educativa Villa Flora. Desarrollador con experiencia en JavaScript y Python, trabajando en proyectos de IA y grandes entornos digitales.</p>
+                    <div class="social-icons">
+                        <a class="social-icon" href="#!"><i class="fab fa-linkedin-in"></i></a>
+                        <a class="social-icon" href="#!"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+            </section>
+
+            <hr class="m-0" />
+
+            <section class="resume-section" id="otra-pagina">
+                <div class="resume-section-content">
+                    <h2 class="mb-5">Mi Otra Página</h2>
+                    <div class="custom-card" style="border: 2px solid var(--lambo-gold);">
+                        <h3 class="h4" style="color: var(--lambo-gold) !important;">PROYECTO: LAMBORGHINI SHOWROOM</h3>
+                        <p>He desarrollado una plataforma web de lujo para la exhibición y venta de superautos. Este proyecto incluye un <strong>configurador inteligente</strong> programado con lógica avanzada de JavaScript para el cálculo de presupuestos en tiempo real.</p>
+                        
+                        <a href="lamborghini.html" class="btn-lambo-direct">
+                            <i class="fas fa-external-link-alt"></i> IR A LA PÁGINA DE LAMBORGHINI
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <hr class="m-0" />
+
+            <section class="resume-section" id="experience">
+                <div class="resume-section-content">
+                    <h2 class="mb-5">Temas Vistos en Clase</h2>
+                    <div class="custom-card">
+                        <h3 class="h5 text-primary">// Variables y Tipos de Datos</h3>
+                        <p>Gestión de memoria y clasificación de información (Strings, Numbers, Booleans).</p>
+                    </div>
+                    <div class="custom-card">
+                        <h3 class="h5 text-primary">// Estructuras Condicionales</h3>
+                        <p>Toma de decisiones lógica mediante IF, ELSE IF y ELSE.</p>
+                    </div>
+                    <div class="custom-card">
+                        <h3 class="h5 text-primary">// Control de Selección</h3>
+                        <p>Optimización de flujos con la estructura SWITCH - CASE.</p>
+                    </div>
+                </div>
+            </section>
+
+            <hr class="m-0" />
+
+            <section class="resume-section" id="education">
+                <div class="resume-section-content">
+                    <h2 class="mb-5">Docentes</h2>
+                    <div class="mb-5">
+                        <h3 class="mb-0">Paola Meneses</h3>
+                        <div class="subheading mb-3">Java Script + HTML</div>
+                        <p>Enfoque en desarrollo Frontend e interactividad web.</p>
+                    </div>
+                    <div>
+                        <h3 class="mb-0">Gleysher Omar</h3>
+                        <div class="subheading mb-3">Python</div>
+                        <p>Enfoque en lógica de programación y Backend.</p>
+                    </div>
+                </div>
+            </section>
+
+            <hr class="m-0" />
+
+            <section class="resume-section" id="interests">
+                <div class="resume-section-content">
+                    <h2 class="mb-5">¿Qué me Gusta?</h2>
+                    <ul class="custom-list">
+                        <li><strong>Warzone:</strong> Juego competitivo de alto nivel y táctica.</li>
+                        <li><strong>Poblado RP:</strong> Simulación de rol y toma de decisiones.</li>
+                        <li><strong>Cacharrero PC:</strong> Exploración constante de hardware y software interesante.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <hr class="m-0" />
+
+            <section class="resume-section" id="awards">
+                <div class="resume-section-content">
+                    <h2 class="mb-5">Metas</h2>
+                    <div class="custom-card">
+                        <h5>SUEÑO PROFESIONAL</h5>
+                        <p>Ser millonario a través de la tecnología para poder ayudar a los demás y transformar vidas.</p>
+                    </div>
+                </div>
+            </section>
+
+            <hr class="m-0" />
+
+            <section class="resume-section" id="skills">
+                <div class="resume-section-content">
+                    <h2 class="mb-5">Habilidades</h2>
+                    <ul class="custom-list">
+                        <li>Reparación, ajuste y modificación de computadores.</li>
+                        <li>Dominio de videojuegos (excepto Counter Strike).</li>
+                        <li>Programación en Python y JS en proceso avanzado.</li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap

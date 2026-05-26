@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="description" content="Concesionario Premium Lamborghini Elite" />
+        <meta name="author" content="Hanner Vasco" />
+        <title>Lamborghini Elite | Showroom Internacional</title>
+        
+        <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+        <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+        <style>
+            :root {
+                --bg-dark: #070708;
+                --bg-cards: #111218;
+                --lambo-gold: #d4af37; /* Oro metálico */
+                --text-light: #ffffff;
+                --text-muted: #94a3b8;
+                --shadow-gold: 0 0 20px rgba(212, 175, 55, 0.2);
+                --font-headers: 'Orbitron', sans-serif;
+                --font-body: 'Montserrat', sans-serif;
+            }
+
+            body.luxury-light {
+                --bg-dark: #f1f5f9;
+                --bg-cards: #ffffff;
+                --lambo-gold: #0f172a;
+                --text-light: #1e293b;
+                --text-muted: #64748b;
+                --shadow-gold: 0 10px 30px rgba(0, 0, 0, 0.1);
+            }
+
+            body {
+                background-color: var(--bg-dark);
+                color: var(--text-light);
+                font-family: var(--font-body);
+                transition: all 0.4s ease;
+            }
+
+            /* Navegación Premium */
+            .navbar-lambo {
+                background-color: rgba(7, 7, 8, 0.98);
+                border-bottom: 1px solid var(--lambo-gold);
+                backdrop-filter: blur(15px);
+            }
+            body.luxury-light .navbar-lambo {
+                background-color: rgba(255, 255, 255, 0.98);
+            }
+
+            .theme-toggle {
+                position: fixed;
+                bottom: 30px;
+                right: 30px;
+                z-index: 1000;
+                background: var(--lambo-gold);
+                color: var(--bg-dark);
+                border: none;
+                padding: 15px;
+                border-radius: 50%;
+                box-shadow: var(--shadow-gold);
+                cursor: pointer;
+            }
+
+            /* Hero Video/Imagen */
+            .hero-lambo {
+                height: 80vh;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                text-align: center;
+                background: linear-gradient(rgba(0,0,0,0.7), var(--bg-dark)), url('https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1500&q=80');
+                background-size: cover;
+                background-position: center;
+            }
+
+            /* Cards de Carros */
+            .car-card {
+                background: var(--bg-cards);
+                border: 1px solid rgba(212, 175, 55, 0.1);
+                border-radius: 15px;
+                overflow: hidden;
+                transition: transform 0.3s, box-shadow 0.3s;
+                height: 100%;
+            }
+            .car-card:hover {
+                transform: translateY(-10px);
+                box-shadow: var(--shadow-gold);
+                border-color: var(--lambo-gold);
+            }
+
+            .price-badge {
+                color: var(--lambo-gold);
+                font-family: var(--font-headers);
+                font-weight: 700;
+                font-size: 1.2rem;
+            }
+
+            /* Sección Hanner */
+            .hanner-panel {
+                background: linear-gradient(135deg, var(--bg-cards) 0%, #1a1c25 100%);
+                border-radius: 20px;
+                border: 1px solid var(--lambo-gold);
+                padding: 50px;
+            }
+            .hanner-img {
+                border: 4px solid var(--lambo-gold);
+                padding: 5px;
+                border-radius: 20px;
+                box-shadow: var(--shadow-gold);
+            }
+
+            /* Servicios */
+            .service-icon {
+                font-size: 2.5rem;
+                color: var(--lambo-gold);
+                margin-bottom: 20px;
+            }
+
+            /* Configurador */
+            .config-container {
+                background: var(--bg-cards);
+                padding: 40px;
+                border-radius: 20px;
+                border: 2px dashed var(--lambo-gold);
+            }
+        </style>
+    </head>
+    <body>
+
+        <button class="theme-toggle" onclick="toggleTheme()"><i class="fas fa-adjust"></i></button>
+
+        <nav class="navbar navbar-expand-lg navbar-dark fixed-top navbar-lambo">
+            <div class="container">
+                <a class="navbar-brand font-weight-bold" href="#"><i class="fas fa-crown"></i> LAMBO ELITE</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain"><span class="navbar-toggler-icon"></span></button>
+                <div class="collapse navbar-collapse" id="navMain">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="#heritage">Herencia</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#showroom">Showroom</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#brand-manager">Brand Manager</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#configurator">Configurador</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <section class="hero-lambo">
+            <div class="container">
+                <h1 class="display-2 font-weight-bold" style="font-family: var(--font-headers);">MÁS ALLÁ DEL <span>LÍMITE</span></h1>
+                <p class="lead">Importación exclusiva Sant'Agata Bolognese - Concesionario Hanner Vasco</p>
+                <a href="#showroom" class="btn btn-outline-warning btn-lg mt-4 px-5">EXPLORAR INVENTARIO</a>
+            </div>
+        </section>
+
+        <section class="container py-5" id="heritage">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h2 class="font-headers mb-4 text-warning">LA HERENCIA DEL TORO</h2>
+                    <p class="text-muted">Desde 1963, Ferruccio Lamborghini desafió lo establecido para crear el auto perfecto. Hoy, en nuestro concesionario, mantenemos esa llama viva, ofreciendo máquinas que no solo corren, sino que rugen con alma.</p>
+                </div>
+                <div class="col-md-6">
+                    <img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=800&q=80" class="img-fluid rounded-3 shadow" alt="Lamborghini Classic">
+                </div>
+            </div>
+        </section>
+
+        <section class="container py-5" id="showroom">
+            <div class="text-center mb-5">
+                <h2 class="font-headers">SHOWROOM EXCLUSIVO 2026</h2>
+                <p class="text-muted">Modelos disponibles para entrega inmediata</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-xl-3 col-lg-4 col-md-6">
+                    <div class="car-card p-3">
+                        <img src="https://images.unsplash.com/photo-1621135802920-133df287f89c?auto=format&fit=crop&w=400&q=80" class="img-fluid rounded mb-3">
+                        <h5>REVUELTO V12</h5>
+                        <p class="small text-muted">Híbrido Enchufable HPEV de 1015 CV.</p>
+                        <div class="price-badge">$504,000</div>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-lg-4 col-md-6">
+                    <div class="car-card p-3">
+                        <img src="https://images.unsplash.com/photo-1525609004556-c46c7d6cf023?auto=format&fit=crop&w=400&q=80" class="img-fluid rounded mb-3">
+                        <h5>AVENTADOR SVJ</h5>
+                        <p class="small text-muted">El rey de Nürburgring con aerodinámica ALA.</p>
+                        <div class="price-badge">$517,000</div>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-lg-4 col-md-6">
+                    <div class="car-card p-3">
+                        <img src="https://images.unsplash.com/photo-1514316454349-750a7fd3da3a?auto=format&fit=crop&w=400&q=80" class="img-fluid rounded mb-3">
+                        <h5>HURACÁN EVO</h5>
+                        <p class="small text-muted">V10 de 640 CV con tracción total.</p>
+                        <div class="price-badge">$260,000</div>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-lg-4 col-md-6">
+                    <div class="car-card p-3">
+                        <img src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=400&q=80" class="img-fluid rounded mb-3">
+                        <h5>URUS S</h5>
+                        <p class="small text-muted">El Super SUV definitivo para cualquier terreno.</p>
+                        <div class="price-badge">$230,000</div>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-lg-4 col-md-6">
+                    <div class="car-card p-3">
+                        <img src="https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&w=400&q=80" class="img-fluid rounded mb-3">
+                        <h5>COUNTACH LPI</h5>
+                        <p class="small text-muted">Leyenda renacida. Edición limitada.</p>
+                        <div class="price-badge">$2,600,000</div>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-lg-4 col-md-6">
+                    <div class="car-card p-3">
+                        <img src="https://images.unsplash.com/photo-1632243193044-56041229bb60?auto=format&fit=crop&w=400&q=80" class="img-fluid rounded mb-3">
+                        <h5>SIÁN FKP 37</h5>
+                        <p class="small text-muted">Tecnología de supercondensadores.</p>
+                        <div class="price-badge">$3,500,000</div>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-lg-4 col-md-6">
+                    <div class="car-card p-3">
+                        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=400&q=80" class="img-fluid rounded mb-3">
+                        <h5>TERZO MILLENNIO</h5>
+                        <p class="small text-muted">Concept car: el futuro de la marca.</p>
+                        <div class="price-badge">CONSULTAR</div>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-lg-4 col-md-6">
+                    <div class="car-card p-3">
+                        <img src="https://images.unsplash.com/photo-1541348263662-e0c8de4259ba?auto=format&fit=crop&w=400&q=80" class="img-fluid rounded mb-3">
+                        <h5>CENTENARIO</h5>
+                        <p class="small text-muted">Perfección pura en fibra de carbono.</p>
+                        <div class="price-badge">$1,900,000</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="container py-5" id="brand-manager">
+            <div class="hanner-panel">
+                <div class="row align-items-center">
+                    <div class="col-lg-5 text-center mb-4 mb-lg-0">
+                        <img src="http://googleusercontent.com/image_generation_content/4" class="img-fluid hanner-img" alt="Hanner Vasco Advisor">
+                    </div>
+                    <div class="col-lg-7 ps-lg-5">
+                        <h4 class="text-warning font-headers mb-1">// ASESOR ESTRATÉGICO ELITE</h4>
+                        <h2 class="display-4 font-weight-bold">HANNER VASCO</h2>
+                        <p class="lead text-white">"En Villa Flora gestamos los sueños que conducen el mundo."</p>
+                        <p class="text-muted">Como Brand Manager de Lamborghini Elite, mi misión es asegurar que cada cliente reciba una pieza única de ingeniería. A mis 14 años, lidero la importación de tecnología de punta y soluciones de movilidad de alto rendimiento en Medellín.</p>
+                        <button class="btn btn-warning fw-bold px-4 py-2" onclick="alert('Solicitando cita con Hanner...')">RESERVAR CONSULTA PERSONAL</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="container py-5">
+            <div class="row text-center">
+                <div class="col-md-4">
+                    <div class="service-icon"><i class="fas fa-tools"></i></div>
+                    <h4>MANTENIMIENTO VIP</h4>
+                    <p class="text-muted">Técnicos certificados por la fábrica de Sant'Agata.</p>
+                </div>
+                <div class="col-md-4">
+                    <div class="service-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h4>PROTECCIÓN TOTAL</h4>
+                    <p class="text-muted">Blindaje y seguros internacionales de cobertura total.</p>
+                </div>
+                <div class="col-md-4">
+                    <div class="service-icon"><i class="fas fa-plane"></i></div>
+                    <h4>LOGÍSTICA GLOBAL</h4>
+                    <p class="text-muted">Enviamos tu Lamborghini a cualquier parte del mundo.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="container py-5 mb-5" id="configurator">
+            <div class="config-container">
+                <h2 class="font-headers text-center mb-5">// SMART CONFIGURATOR V2.0</h2>
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="mb-3">
+                            <label class="form-label">Seleccione el Modelo:</label>
+                            <select id="selModel" class="form-select bg-dark text-white border-warning" onchange="actualizarPrecio()">
+                                <option value="504000">Revuelto V12 — $504,000</option>
+                                <option value="517000">Aventador SVJ — $517,000</option>
+                                <option value="260000">Huracán EVO — $260,000</option>
+                                <option value="230000">Urus S — $230,000</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Kit Estético:</label>
+                            <select id="selKit" class="form-select bg-dark text-white border-warning" onchange="actualizarPrecio()">
+                                <option value="0">Original Factory (+$0)</option>
+                                <option value="45000">Full Carbon Fiber (+$45,000)</option>
+                                <option value="20000">Ad Personam Gold (+$20,000)</option>
+                            </select>
+                        </div>
+                        <div class="form-check form-switch mb-3">
+                            <input class="form-check-input" type="checkbox" id="checkSeguro" onchange="actualizarPrecio()">
+                            <label class="form-check-label">Incluir Seguro Internacional (+$15,000)</label>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="p-4 bg-black rounded shadow border-start border-4 border-warning">
+                            <h5 class="font-headers text-warning">COTIZACIÓN FINAL</h5>
+                            <hr class="border-secondary">
+                            <p>Precio Base: <span id="resBase" class="text-white">$0</span></p>
+                            <p>Adicionales: <span id="resExtra" class="text-white">$0</span></p>
+                            <p>¿Seguro Incluido?: <span id="resSeguro" class="text-info">No</span></p>
+                            <h2 class="text-success font-headers mt-3" id="resTotal">$0 USD</h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="text-center py-5 border-top border-secondary">
+            <p class="text-muted">© 2026 Lamborghini Elite Concesionario - Brand Manager: Hanner Vasco</p>
+        </footer>
+
+        <script>
+            // LÓGICA DE PROGRAMACIÓN PARA LA PROFE
+            function actualizarPrecio() {
+                // 1. Variables de tipo numérico (Number)
+                let base = Number(document.getElementById("selModel").value);
+                let kit = Number(document.getElementById("selKit").value);
+                
+                // 2. Variable de tipo Booleano (Boolean) - Visto en clase
+                let tieneSeguro = document.getElementById("checkSeguro").checked;
+                
+                let extra = kit;
+                let total = base + kit;
+
+                // 3. Estructura Condicional (If/Else) para el seguro
+                if (tieneSeguro) {
+                    total = total + 15000;
+                    document.getElementById("resSeguro").innerText = "Sí (Activo)";
+                } else {
+                    document.getElementById("resSeguro").innerText = "No (Riesgo)";
+                }
+
+                // Inyección de resultados
+                document.getElementById("resBase").innerText = "$" + base.toLocaleString();
+                document.getElementById("resExtra").innerText = "$" + extra.toLocaleString();
+                document.getElementById("resTotal").innerText = "$" + total.toLocaleString() + " USD";
+            }
+
+            function toggleTheme() {
+                document.body.classList.toggle('luxury-light');
+            }
+
+            // Ejecutar al cargar
+            actualizarPrecio();
+        </script>
+    </body>
+</html>
